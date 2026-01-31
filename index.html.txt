@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Valentine 💕</title>
+    <style>
+        /* === LES STYLES DE BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Snell Roundhand', cursive, 'Brush Script MT', cursive;
+            background: #a20d3a; /* Votre couleur bordeaux */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* === CONTAINER PRINCIPAL === */
+        .livre {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            height: 80vh;
+            max-height: 700px;
+        }
+
+        /* === CHAQUE PAGE === */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            display: none; /* Cachées par défaut */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .page.active {
+            display: flex; /* La page active est visible */
+        }
+
+        /* === TITRES === */
+        h1 {
+            font-size: 48px;
+            color: #a20d3a;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 36px;
+            color: #a20d3a;
+            margin-bottom: 25px;
+        }
+
+        /* === TEXTE === */
+        .message {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-size: 18px;
+            color: #a20d3a;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* === COEURS ET DÉCORATIONS === */
+        .coeurs-petits {
+            font-size: 30px;
+            margin: 20px 0;
+            animation: flotter 3s infinite ease-in-out;
+        }
+
+        .coeur-grand {
+            font-size: 120px;
+            margin: 20px 0;
+            filter: drop-shadow(0 10px 20px rgba(212, 175, 55, 0.5));
+        }
+
+        .roses {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        @keyframes flotter {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* === BOUTONS === */
+        .bouton {
+            background: linear-gradient(135deg, #a20d3a, #d4af37);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-family: 'Snell Roundhand', cursive;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(162, 13, 58, 0.4);
+        }
+
+        .bouton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(162, 13, 58, 0.6);
+        }
+
+        /* === BOUTONS OUI/NON === */
+        .choix-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .bouton-oui {
+            background: #d4af37; /* Doré */
+        }
+
+        .bouton-non {
+            background: #a20d3a; /* Bordeaux */
+        }
+
+        /* === CONFETTIS === */
+        .confettis {
+            font-size: 60px;
+            margin: 30px 0;
+            animation: celebration 1s infinite;
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        /* === NAVIGATION === */
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .point {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            transition: background 0.3s ease;
+        }
+
+        .point.actif {
+            background: #a20d3a;
+            width: 30px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="livre">
+        
+        <!-- PAGE 1 : ACCUEIL -->
+        <div class="page active" id="page1">
+            <h1 id="prenom">Sarah</h1>
+            <div class="coeurs-petits">❤️ ❤️ ❤️</div>
+            <div class="coeur-grand">💛</div>
+            <h2>J'ai quelque chose pour toi</h2>
+            <button class="bouton" onclick="allerPage(2)">Ouvrir mon cœur</button>
+        </div>
+
+        <!-- PAGE 2 : PREMIÈRE RENCONTRE -->
+        <div class="page" id="page2">
+            <div class="roses">🌹 🌹 🌹</div>
+            <h2>Notre première rencontre</h2>
+            <div class="message">
+                Mon amour,<br><br>
+                Je n'oublierai jamais la première fois que je t'ai rencontrée.<br>
+                Ce jour-là, sans le savoir, ma vie a commencé à changer.<br>
+                Ton regard, ta présence… tout en toi m'a marqué.<br>
+                Aujourd'hui, je remercie ce moment, parce qu'il m'a conduit jusqu'à toi.<br><br>
+                Je t'aime.
+            </div>
+            <div class="coeurs-petits">💕 💕 💕</div>
+            <button class="bouton" onclick="allerPage(3)">Continuer ➜</button>
+        </div>
+
+        <!-- PAGE 3 : TOMBÉ AMOUREUX -->
+        <div class="page" id="page3">
+            <div class="roses">🌹 ❤️ 🌹</div>
+            <h2>Le jour où je suis tombé amoureux</h2>
+            <div class="message">
+                Mon amour,<br><br>
+                Je me souviens du moment où je suis tombé amoureux de toi.<br>
+                Ce n'était pas d'un coup, pas comme dans les films… c'était plus profond.<br>
+                C'était dans les petits détails : ta façon de sourire, de parler, d'être toi.<br>
+                Un jour, j'ai réalisé que ton bonheur comptait plus que tout, et que ma place était près de toi.<br>
+                Depuis ce moment, je n'ai plus jamais regardé la vie de la même manière.<br><br>
+                Je t'aime, simplement, sincèrement, pour toujours.
+            </div>
+            <div class="signature">Ton homme.</div>
+            <button class="bouton" onclick="allerPage(4)">Continuer ➜</button>
+        </div>
+
+        <!-- PAGE 4 : NOS SOUVENIRS -->
+        <div class="page" id="page4">
+            <div class="roses">🌹 💕 🌹</div>
+            <h2>Nos plus beaux souvenirs</h2>
+            <div class="message">
+                [Ici vous pouvez ajouter vos souvenirs personnels,<br>
+                des photos, des moments spéciaux que vous avez vécus ensemble...]
+            </div>
+            <div class="coeurs-petits">❤️ 💛 ❤️</div>
+            <button class="bouton" onclick="allerPage(5)">Continuer ➜</button>
+        </div>
+
+        <!-- PAGE 5 : DÉCLARATION -->
+        <div class="page" id="page5">
+            <div class="coeur-grand">💖</div>
+            <div class="message">
+                Mon amour,<br><br>
+                Je t'aime plus que je ne saurais l'expliquer.<br>
+                Avec toi, tout est plus beau, plus doux, plus vrai.<br>
+                Tu es mon bonheur, ma paix, mon évidence.<br><br>
+                Je t'aime, aujourd'hui et pour toujours.
+            </div>
+            <button class="bouton" onclick="allerPage(6)">Continuer ➜</button>
+        </div>
+
+        <!-- PAGE 6 : LA QUESTION -->
+        <div class="page" id="page6">
+            <div class="roses">🌹 ❤️ 🌹 ❤️ 🌹</div>
+            <h2>Veux-tu être ma Valentine ?</h2>
+            <div class="choix-container">
+                <button class="bouton bouton-oui" onclick="allerPage(7)">Oui</button>
+                <button class="bouton bouton-non" onclick="allerPage(7)">Bien évidemment que oui</button>
+            </div>
+        </div>
+
+        <!-- PAGE 7 : CONFETTIS FINALE -->
+        <div class="page" id="page7">
+            <div class="confettis">🎉 🎊 ✨ 💕 🎉</div>
+            <h2>Tu viens de rendre cette Saint-Valentin parfaite</h2>
+            <div class="message">
+                Rendez-vous le 14 février
+            </div>
+            <div class="confettis">💖 🌹 💛 🌹 💖</div>
+        </div>
+
+        <!-- POINTS DE NAVIGATION -->
+        <div class="navigation">
+            <div class="point actif"></div>
+            <div class="point"></div>
+            <div class="point"></div>
+            <div class="point"></div>
+            <div class="point"></div>
+            <div class="point"></div>
+            <div class="point"></div>
+        </div>
+    </div>
+
+    <script>
+        // === LE CODE JAVASCRIPT POUR CHANGER DE PAGE ===
+        
+        let pageActuelle = 1;
+
+        function allerPage(numero) {
+            // Cacher toutes les pages
+            const toutesLesPages = document.querySelectorAll('.page');
+            toutesLesPages.forEach(page => page.classList.remove('active'));
+            
+            // Afficher la page demandée
+            document.getElementById('page' + numero).classList.add('active');
+            
+            // Mettre à jour les points de navigation
+            const points = document.querySelectorAll('.point');
+            points.forEach((point, index) => {
+                if (index === numero - 1) {
+                    point.classList.add('actif');
+                } else {
+                    point.classList.remove('actif');
+                }
+            });
+            
+            pageActuelle = numero;
+        }
+    </script>
+</body>
+</html>
